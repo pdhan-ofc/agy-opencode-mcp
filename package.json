@@ -1,0 +1,30 @@
+{
+  "name": "agy-workers",
+  "version": "1.0.0",
+  "description": "MCP server that gives agy a team of delegatable AI coding workers and a debate council powered by the OpenCode SDK.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "agy-workers": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "watch": "node dist/index.js watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@opencode-ai/sdk": "latest",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

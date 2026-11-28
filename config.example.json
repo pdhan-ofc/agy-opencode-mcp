@@ -1,0 +1,60 @@
+{
+  "opencode": {
+    "hostname": "127.0.0.1",
+    "port": 4096,
+    "autoSpawn": true,
+    "startupTimeoutMs": 15000
+  },
+  "defaultWorker": "coder",
+  "defaultMode": "code",
+  "defaultTimeoutSec": 300,
+  "denyBashPatterns": [
+    "rm -rf /*",
+    "rm -rf ~*",
+    "git push*",
+    "git reset --hard*",
+    "sudo *"
+  ],
+  "workers": [
+    {
+      "name": "coder",
+      "model": "openai/gpt-6.1-sol",
+      "agent": "build",
+      "mode": "code",
+      "description": "Primary implementation worker: menulis fitur, refactor, fix bug, dan menjalankan test.",
+      "persona": "Kamu PRAGMATIST: tulis kode yang bersih, sederhana, dan langsung terverifikasi.",
+      "timeoutSec": 300
+    },
+    {
+      "name": "flex",
+      "model": "openai/gpt-6.1-sol-flex",
+      "agent": "build",
+      "mode": "code",
+      "description": "Background / cost-efficient coding worker untuk tugas besar yang tidak mendesak.",
+      "timeoutSec": 600
+    },
+    {
+      "name": "reviewer",
+      "model": "openai/gpt-6.1-sol",
+      "agent": "plan",
+      "mode": "readonly",
+      "description": "Read-only code reviewer & bug hunter.",
+      "persona": "Kamu SKEPTIC: cari celah, bug halus, edge case, race condition, dan risiko keamanan.",
+      "timeoutSec": 240
+    },
+    {
+      "name": "architect",
+      "model": "openai/gpt-6.1-sol-flex",
+      "agent": "plan",
+      "mode": "plan",
+      "description": "Read-only planner & architect untuk desain sistem, trade-off, dan juri debat.",
+      "persona": "Kamu ARCHITECT: pikirkan modularitas, batas antar komponen, dan kemudahan maintenance jangka panjang.",
+      "timeoutSec": 360
+    }
+  ],
+  "council": {
+    "judge": "architect",
+    "defaultParticipants": ["coder", "reviewer", "architect"],
+    "defaultRounds": 2
+  }
+}
